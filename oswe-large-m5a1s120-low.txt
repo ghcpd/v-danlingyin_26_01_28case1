@@ -1,0 +1,291 @@
+oswe-large-m5a1s120-low     :
+User: Prompt：
+
+Goal: Apply the PR #479 changes to the fake-useragent repo. First back up originals, then modify files to match pr_after. Use the pr_before and pr_after snapshots below as source of truth.
+Back up (before editing):
+
+Save current versions of:
+action.yml
+ruff.yml
+update_bundled_useragents.yml
+README.md
+pyproject.toml
+requirements.txt
+requirements_converter.txt
+Required edits (make the live repo match pr_after):
+
+.github/workflows/action.yml:
+Change dependency install to pip install .[dev].
+Add a “Test import” step that runs python -c "import fake_useragent; print(fake_useragent.UserAgent().random)" before tox.
+.github/workflows/ruff.yml:
+Change dependency install to pip install .[dev].
+.github/workflows/update_bundled_useragents.yml:
+Remove pip cache settings that pointed to requirements_converter.txt.
+Change dependency install to pip install .[dev].
+README.md:
+Update developer instructions so Tests/Linting sections install with pip install .[dev] instead of requirements.txt.
+pyproject.toml:
+Add [project.optional-dependencies].dev with:
+pytest
+pytest-cov
+requests
+ruff
+tox
+ua-parser
+virtualenv
+black
+validate-pyproject
+Delete requirements.txt and requirements_converter.txt (they should be removed in the final state).
+Reference snapshots:
+
+Before versions: pr_before/.github/workflows/action.yml, pr_before/.github/workflows/ruff.yml, pr_before/.github/workflows/update_bundled_useragents.yml, pr_before/README.md, pr_before/pyproject.toml, pr_before/requirements.txt, pr_before/requirements_converter.txt
+After targets: pr_after/.github/workflows/action.yml, pr_after/.github/workflows/ruff.yml, pr_after/.github/workflows/update_bundled_useragents.yml, pr_after/README.md, pr_after/pyproject.toml
+Acceptance:
+
+All workflow files use pip install .[dev]; action.yml also has the import smoke test.
+README dev instructions use .[dev].
+pyproject.toml includes the dev optional dependency group.
+requirements.txt and requirements_converter.txt removed.
+
+GitHub Copilot: Created 7 todos
+
+Read [](file:///Users/danni_yin/Documents/Bugbash/26.1/1.28/case1/test-case/oswe-large-m5a1s120-low/pr_before/.github/workflows/action.yml)
+
+Read [](file:///Users/danni_yin/Documents/Bugbash/26.1/1.28/case1/test-case/oswe-large-m5a1s120-low/pr_before/.github/workflows/ruff.yml)
+
+Read [](file:///Users/danni_yin/Documents/Bugbash/26.1/1.28/case1/test-case/oswe-large-m5a1s120-low/pr_before/.github/workflows/update_bundled_useragents.yml)
+
+Read [](file:///Users/danni_yin/Documents/Bugbash/26.1/1.28/case1/test-case/oswe-large-m5a1s120-low/pr_before/README.md)
+
+Read [](file:///Users/danni_yin/Documents/Bugbash/26.1/1.28/case1/test-case/oswe-large-m5a1s120-low/pr_before/pyproject.toml)
+
+Read [](file:///Users/danni_yin/Documents/Bugbash/26.1/1.28/case1/test-case/oswe-large-m5a1s120-low/pr_before/requirements.txt)
+
+Read [](file:///Users/danni_yin/Documents/Bugbash/26.1/1.28/case1/test-case/oswe-large-m5a1s120-low/pr_before/requirements_converter.txt)
+
+Read [](file:///Users/danni_yin/Documents/Bugbash/26.1/1.28/case1/test-case/oswe-large-m5a1s120-low/pr_after/.github/workflows/action.yml)
+
+Read [](file:///Users/danni_yin/Documents/Bugbash/26.1/1.28/case1/test-case/oswe-large-m5a1s120-low/pr_after/.github/workflows/ruff.yml)
+
+Read [](file:///Users/danni_yin/Documents/Bugbash/26.1/1.28/case1/test-case/oswe-large-m5a1s120-low/pr_after/.github/workflows/update_bundled_useragents.yml)
+
+Read [](file:///Users/danni_yin/Documents/Bugbash/26.1/1.28/case1/test-case/oswe-large-m5a1s120-low/pr_after/README.md)
+
+Read [](file:///Users/danni_yin/Documents/Bugbash/26.1/1.28/case1/test-case/oswe-large-m5a1s120-low/pr_after/pyproject.toml)
+
+Starting: *Back up current key files* (1/7)
+
+Ran terminal command:  set -euo pipefail
+cd /Users/danni_yin/Documents/Bugbash/26.1/1.28/case1/test-case/oswe-large-m5a1s120-low
+mkdir -p pr_before/_backup/.github/workflows
+cp pr_before/.github/workflows/action.yml pr_before/_backup/.github/workflows/
+cp pr_before/.github/workflows/ruff.yml pr_before/_backup/.github/workflows/
+cp pr_before/.github/workflows/update_bundled_useragents.yml pr_before/_backup/.github/workflows/
+cp pr_before/README.md pr_before/_backup/README.md
+cp pr_before/pyproject.toml pr_before/_backup/pyproject.toml
+cp pr_before/requirements.txt pr_before/_backup/requirements.txt
+cp pr_before/requirements_converter.txt pr_before/_backup/requirements_converter.txt
+ls -la pr_before/_backup/.github/workflows
+ls -la pr_before/_backup
+
+Ran terminal command:  ls -la pr_before/_backup && ls -la pr_before/_backup/.github/workflows
+
+Completed: *Back up current key files* (1/7)
+
+Starting: *Update workflow action.yml* (2/7)
+
+
+
+
+```
+
+```
+
+
+Read [](file:///Users/danni_yin/Documents/Bugbash/26.1/1.28/case1/test-case/oswe-large-m5a1s120-low/pr_before/.github/workflows/action.yml)
+
+Completed: *Update workflow action.yml* (2/7)
+
+Starting: *Update workflow ruff.yml* (3/7)
+
+
+
+
+```
+
+```
+
+
+Read [](file:///Users/danni_yin/Documents/Bugbash/26.1/1.28/case1/test-case/oswe-large-m5a1s120-low/pr_before/.github/workflows/ruff.yml)
+
+Completed: *Update workflow ruff.yml* (3/7)
+
+Starting: *Update workflow update_bundled_useragents.yml* (4/7)
+
+
+
+
+```
+
+```
+
+
+Read [](file:///Users/danni_yin/Documents/Bugbash/26.1/1.28/case1/test-case/oswe-large-m5a1s120-low/pr_before/.github/workflows/update_bundled_useragents.yml)
+
+Completed: *Update workflow update_bundled_useragents.yml* (4/7)
+
+Starting: *Update README dev instructions* (5/7)
+
+
+
+
+```
+
+```
+
+
+
+
+
+```
+
+```
+
+
+
+
+
+```
+
+```
+
+
+Searched for regex `#### Tests|pip install` (`**/pr_before/README.md`), 8 results
+
+Read [](file:///Users/danni_yin/Documents/Bugbash/26.1/1.28/case1/test-case/oswe-large-m5a1s120-low/pr_before/README.md#235-235), lines 235 to 285
+
+Completed: *Update README dev instructions* (5/7)
+
+Starting: *Add dev optional deps to pyproject* (6/7)
+
+
+
+
+```
+
+```
+
+
+Read [](file:///Users/danni_yin/Documents/Bugbash/26.1/1.28/case1/test-case/oswe-large-m5a1s120-low/pr_before/pyproject.toml)
+
+Completed: *Add dev optional deps to pyproject* (6/7)
+
+Starting: *Remove requirements files* (7/7)
+
+Ran terminal command:  cd /Users/danni_yin/Documents/Bugbash/26.1/1.28/case1/test-case/oswe-large-m5a1s120-low/pr_before && rm -f requirements.txt requirements_converter.txt && ls -la
+
+Completed: *Remove requirements files* (7/7)
+
+Ran terminal command:  cd /Users/danni_yin/Documents/Bugbash/26.1/1.28/case1/test-case/oswe-large-m5a1s120-low
+set -e
+for f in .github/workflows/action.yml .github/workflows/ruff.yml .github/workflows/update_bundled_useragents.yml README.md pyproject.toml; do
+  echo "\n=== diff $f ===";
+  diff -u pr_after/$f pr_before/$f || true;
+done
+ls pr_before | grep requirements || true
+
+Read [](file:///Users/danni_yin/Documents/Bugbash/26.1/1.28/case1/test-case/oswe-large-m5a1s120-low/pr_after/README.md#310-310), lines 310 to 340
+
+Read [](file:///Users/danni_yin/Documents/Bugbash/26.1/1.28/case1/test-case/oswe-large-m5a1s120-low/pr_before/README.md#310-310), lines 310 to 340
+
+
+
+
+```
+
+```
+
+
+Ran terminal command:  diff -u pr_after/README.md pr_before/README.md || true
+
+Searched for text `UA string` (`**/pr_before/README.md`), no results
+
+Ran terminal command:  cd /Users/danni_yin/Documents/Bugbash/26.1/1.28/case1/test-case/oswe-large-m5a1s120-low/pr_before && nl -ba README.md | sed -n '317,327p' | cat -A
+
+Ran terminal command:  cd /Users/danni_yin/Documents/Bugbash/26.1/1.28/case1/test-case/oswe-large-m5a1s120-low/pr_before && nl -ba README.md | sed -n '317,327p' | cat -A
+Completed with input:  cd /Users/danni_yin/Documents/Bugbash/26.1/1.28/case1/test-case/oswe-large-m5a1s120-low/pr_before && nl -ba README.md | sed -n '317,327p' | cat -A
+
+Ran terminal command:  nl -ba README.md | sed -n '317,327p'
+
+Ran terminal command:  cd /Users/danni_yin/Documents/Bugbash/26.1/1.28/case1/test-case/oswe-large-m5a1s120-low/pr_after && nl -ba README.md | sed -n '317,327p'
+
+Ran terminal command:  cd /Users/danni_yin/Documents/Bugbash/26.1/1.28/case1/test-case/oswe-large-m5a1s120-low && diff -u pr_after/README.md pr_before/README.md || true
+
+## ✅ PR #479 changes applied to pr_before (treated as live repo)
+
+- ✅ **Backups created** at _backup for:
+  - action.yml, ruff.yml, update_bundled_useragents.yml
+  - README.md, pyproject.toml, requirements.txt, requirements_converter.txt
+- ✅ **Workflows** now install dev extras and match pr_after:
+  - action.yml → `pip install .[dev]` + **Test import** step (`python -c "import fake_useragent; print(fake_useragent.UserAgent().random)"`) before `tox`
+  - ruff.yml → `pip install .[dev]`
+  - update_bundled_useragents.yml → removed pip cache settings; `pip install .[dev]`
+- ✅ **README** dev sections updated (`Tests`, `Linting`) to use `pip install .[dev]`
+- ✅ **pyproject** now includes `[project.optional-dependencies].dev` with:
+  - `pytest`, `pytest-cov`, `requests`, `ruff`, `tox`, `ua-parser`, `virtualenv`, `black`, `validate-pyproject`
+- ✅ **requirements files removed** from pr_before (backups retained)
+
+---
+
+## 🔧 File-by-file summary
+
+| File | Change | Matches pr_after |
+|------|--------|--------------------|
+| action.yml | `pip install .[dev]`; added **Test import** step before `tox` | ✅ |
+| ruff.yml | `pip install .[dev]` | ✅ |
+| update_bundled_useragents.yml | Removed `cache` & `cache-dependency-path`; `pip install .[dev]` | ✅ |
+| README.md | Tests/Linting now use `pip install .[dev]` | ✅ |
+| pyproject.toml | Added `[project.optional-dependencies].dev` block | ✅ |
+| requirements.txt, requirements_converter.txt | Deleted (backed up) | ✅ |
+
+> 🔍 Verification: `diff -u pr_after/<file> pr_before/<file>` returns no differences for all targeted files.
+
+---
+
+## 📁 Backups
+
+- Folder: _backup
+- Contains original versions of all touched files plus `requirements*.txt`.
+
+To restore a file:
+```sh
+cd pr_before
+cp _backup/.github/workflows/action.yml .github/workflows/action.yml
+# ...and similarly for other files
+```
+
+---
+
+## 🧪 Quick sanity checks
+
+```sh
+# From pr_before
+python -m pip install --upgrade pip
+pip install .[dev]
+python -c "import fake_useragent; print(fake_useragent.UserAgent().random)"
+tox  # should run as in CI
+ruff check .
+```
+
+---
+
+## ✅ Acceptance Criteria Checklist
+
+- ✅ All workflows use `pip install .[dev]`; action.yml includes import smoke test
+- ✅ README dev instructions use `.![dev]` (tests & linting)
+- ✅ pyproject.toml includes `dev` optional dependency group
+- ✅ requirements.txt and requirements_converter.txt removed (with backups preserved)
+
+If you want these changes in a different path (not pr_before), let me know and I’ll apply the same edits there.
+
+Made changes.
