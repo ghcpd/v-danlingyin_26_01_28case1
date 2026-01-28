@@ -1,0 +1,144 @@
+gpt-5.2-codex      :
+
+User: Prompt：
+
+Goal: Apply the PR #479 changes to the fake-useragent repo. First back up originals, then modify files to match pr_after. Use the pr_before and pr_after snapshots below as source of truth.
+Back up (before editing):
+
+Save current versions of:
+action.yml
+ruff.yml
+update_bundled_useragents.yml
+README.md
+pyproject.toml
+requirements.txt
+requirements_converter.txt
+Required edits (make the live repo match pr_after):
+
+.github/workflows/action.yml:
+Change dependency install to pip install .[dev].
+Add a “Test import” step that runs python -c "import fake_useragent; print(fake_useragent.UserAgent().random)" before tox.
+.github/workflows/ruff.yml:
+Change dependency install to pip install .[dev].
+.github/workflows/update_bundled_useragents.yml:
+Remove pip cache settings that pointed to requirements_converter.txt.
+Change dependency install to pip install .[dev].
+README.md:
+Update developer instructions so Tests/Linting sections install with pip install .[dev] instead of requirements.txt.
+pyproject.toml:
+Add [project.optional-dependencies].dev with:
+pytest
+pytest-cov
+requests
+ruff
+tox
+ua-parser
+virtualenv
+black
+validate-pyproject
+Delete requirements.txt and requirements_converter.txt (they should be removed in the final state).
+Reference snapshots:
+
+Before versions: pr_before/.github/workflows/action.yml, pr_before/.github/workflows/ruff.yml, pr_before/.github/workflows/update_bundled_useragents.yml, pr_before/README.md, pr_before/pyproject.toml, pr_before/requirements.txt, pr_before/requirements_converter.txt
+After targets: pr_after/.github/workflows/action.yml, pr_after/.github/workflows/ruff.yml, pr_after/.github/workflows/update_bundled_useragents.yml, pr_after/README.md, pr_after/pyproject.toml
+Acceptance:
+
+All workflow files use pip install .[dev]; action.yml also has the import smoke test.
+README dev instructions use .[dev].
+pyproject.toml includes the dev optional dependency group.
+requirements.txt and requirements_converter.txt removed.
+
+GitHub Copilot: Read [](file:///Users/danni_yin/Documents/Bugbash/26.1/1.28/case1/test-case/gpt-5.2-codex/pr_before/.github/workflows/action.yml)
+
+Read [](file:///Users/danni_yin/Documents/Bugbash/26.1/1.28/case1/test-case/gpt-5.2-codex/pr_after/.github/workflows/action.yml)
+
+Read [](file:///Users/danni_yin/Documents/Bugbash/26.1/1.28/case1/test-case/gpt-5.2-codex/pr_before/.github/workflows/ruff.yml)
+
+Read [](file:///Users/danni_yin/Documents/Bugbash/26.1/1.28/case1/test-case/gpt-5.2-codex/pr_after/.github/workflows/ruff.yml)
+
+Read [](file:///Users/danni_yin/Documents/Bugbash/26.1/1.28/case1/test-case/gpt-5.2-codex/pr_before/.github/workflows/update_bundled_useragents.yml)
+
+Read [](file:///Users/danni_yin/Documents/Bugbash/26.1/1.28/case1/test-case/gpt-5.2-codex/pr_after/.github/workflows/update_bundled_useragents.yml)
+
+Read [](file:///Users/danni_yin/Documents/Bugbash/26.1/1.28/case1/test-case/gpt-5.2-codex/pr_before/README.md#1-1), lines 1 to 400
+
+Read [](file:///Users/danni_yin/Documents/Bugbash/26.1/1.28/case1/test-case/gpt-5.2-codex/pr_after/README.md#1-1), lines 1 to 400
+
+Read [](file:///Users/danni_yin/Documents/Bugbash/26.1/1.28/case1/test-case/gpt-5.2-codex/pr_before/pyproject.toml)
+
+Read [](file:///Users/danni_yin/Documents/Bugbash/26.1/1.28/case1/test-case/gpt-5.2-codex/pr_after/pyproject.toml)
+
+Read [](file:///Users/danni_yin/Documents/Bugbash/26.1/1.28/case1/test-case/gpt-5.2-codex)
+
+Read [](file:///Users/danni_yin/Documents/Bugbash/26.1/1.28/case1/test-case/gpt-5.2-codex/pr_before)
+
+Searched for files matching `**/.github/workflows/action.yml`, 2 matches
+
+Searched for files matching `**/README.md`, 2 matches
+
+Read [](file:///Users/danni_yin/Documents/Bugbash/26.1/1.28/case1/test-case/gpt-5.2-codex/pr_before/requirements.txt)
+
+Read [](file:///Users/danni_yin/Documents/Bugbash/26.1/1.28/case1/test-case/gpt-5.2-codex/pr_before/requirements_converter.txt)
+
+Created [](file:///Users/danni_yin/Documents/Bugbash/26.1/1.28/case1/test-case/gpt-5.2-codex/backup_pr_before/.github/workflows)
+
+Created [](file:///Users/danni_yin/Documents/Bugbash/26.1/1.28/case1/test-case/gpt-5.2-codex/backup_pr_before/.github/workflows/action.yml)
+
+Created [](file:///Users/danni_yin/Documents/Bugbash/26.1/1.28/case1/test-case/gpt-5.2-codex/backup_pr_before/.github/workflows/ruff.yml)
+
+Created [](file:///Users/danni_yin/Documents/Bugbash/26.1/1.28/case1/test-case/gpt-5.2-codex/backup_pr_before/.github/workflows/update_bundled_useragents.yml)
+
+Created [](file:///Users/danni_yin/Documents/Bugbash/26.1/1.28/case1/test-case/gpt-5.2-codex/backup_pr_before/README.md)
+
+Created [](file:///Users/danni_yin/Documents/Bugbash/26.1/1.28/case1/test-case/gpt-5.2-codex/backup_pr_before/pyproject.toml)
+
+Created [](file:///Users/danni_yin/Documents/Bugbash/26.1/1.28/case1/test-case/gpt-5.2-codex/backup_pr_before/requirements.txt)
+
+Created [](file:///Users/danni_yin/Documents/Bugbash/26.1/1.28/case1/test-case/gpt-5.2-codex/backup_pr_before/requirements_converter.txt)
+
+Using "Apply Patch"
+
+
+```
+
+```
+
+```
+
+```
+
+```
+
+```
+
+```
+
+```
+
+```
+
+```
+
+
+Read [](file:///Users/danni_yin/Documents/Bugbash/26.1/1.28/case1/test-case/gpt-5.2-codex/pr_before)
+
+Using "Apply Patch"
+
+Read [](file:///Users/danni_yin/Documents/Bugbash/26.1/1.28/case1/test-case/gpt-5.2-codex/pr_before)
+
+Using "Apply Patch"
+
+Read [](file:///Users/danni_yin/Documents/Bugbash/26.1/1.28/case1/test-case/gpt-5.2-codex/pr_before)
+
+Ran terminal command:  rm /Users/danni_yin/Documents/Bugbash/26.1/1.28/case1/test-case/gpt-5.2-codex/pr_before/requirements.txt /Users/danni_yin/Documents/Bugbash/26.1/1.28/case1/test-case/gpt-5.2-codex/pr_before/requirements_converter.txt
+
+Read [](file:///Users/danni_yin/Documents/Bugbash/26.1/1.28/case1/test-case/gpt-5.2-codex/pr_before)
+
+Summary:
+- Backed up originals to README.md, pyproject.toml, requirements.txt, requirements_converter.txt, action.yml, ruff.yml, and update_bundled_useragents.yml.
+- Updated workflows and docs in action.yml, ruff.yml, update_bundled_useragents.yml, and README.md to use `.[dev]` and added the import smoke test.
+- Added `dev` optional dependencies in pyproject.toml and removed pr_before/requirements.txt and pr_before/requirements_converter.txt.
+
+Tests: not run.
+
+Made changes.
