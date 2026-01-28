@@ -1,0 +1,182 @@
+goldeneye-prime  ::
+
+User: Prompt：
+
+Goal: Apply the PR #479 changes to the fake-useragent repo. First back up originals, then modify files to match pr_after. Use the pr_before and pr_after snapshots below as source of truth.
+Back up (before editing):
+
+Save current versions of:
+action.yml
+ruff.yml
+update_bundled_useragents.yml
+README.md
+pyproject.toml
+requirements.txt
+requirements_converter.txt
+Required edits (make the live repo match pr_after):
+
+.github/workflows/action.yml:
+Change dependency install to pip install .[dev].
+Add a “Test import” step that runs python -c "import fake_useragent; print(fake_useragent.UserAgent().random)" before tox.
+.github/workflows/ruff.yml:
+Change dependency install to pip install .[dev].
+.github/workflows/update_bundled_useragents.yml:
+Remove pip cache settings that pointed to requirements_converter.txt.
+Change dependency install to pip install .[dev].
+README.md:
+Update developer instructions so Tests/Linting sections install with pip install .[dev] instead of requirements.txt.
+pyproject.toml:
+Add [project.optional-dependencies].dev with:
+pytest
+pytest-cov
+requests
+ruff
+tox
+ua-parser
+virtualenv
+black
+validate-pyproject
+Delete requirements.txt and requirements_converter.txt (they should be removed in the final state).
+Reference snapshots:
+
+Before versions: pr_before/.github/workflows/action.yml, pr_before/.github/workflows/ruff.yml, pr_before/.github/workflows/update_bundled_useragents.yml, pr_before/README.md, pr_before/pyproject.toml, pr_before/requirements.txt, pr_before/requirements_converter.txt
+After targets: pr_after/.github/workflows/action.yml, pr_after/.github/workflows/ruff.yml, pr_after/.github/workflows/update_bundled_useragents.yml, pr_after/README.md, pr_after/pyproject.toml
+Acceptance:
+
+All workflow files use pip install .[dev]; action.yml also has the import smoke test.
+README dev instructions use .[dev].
+pyproject.toml includes the dev optional dependency group.
+requirements.txt and requirements_converter.txt removed.
+
+GitHub Copilot: Created 5 todos
+
+Starting: *Inspect repo structure and locate live files* (1/5)
+
+Read [](file:///Users/danni_yin/Documents/Bugbash/26.1/1.28/case1/test-case/goldeneye-prime)
+
+Read [](file:///Users/danni_yin/Documents/Bugbash/26.1/1.28/case1/test-case/goldeneye-prime/pr_before)
+
+Starting: *Back up current versions of target files* (2/5)
+
+Read [](file:///Users/danni_yin/Documents/Bugbash/26.1/1.28/case1/test-case/goldeneye-prime/pr_before/.github/workflows/action.yml)
+
+Read [](file:///Users/danni_yin/Documents/Bugbash/26.1/1.28/case1/test-case/goldeneye-prime/pr_before/.github/workflows/ruff.yml)
+
+Read [](file:///Users/danni_yin/Documents/Bugbash/26.1/1.28/case1/test-case/goldeneye-prime/pr_before/.github/workflows/update_bundled_useragents.yml)
+
+Read [](file:///Users/danni_yin/Documents/Bugbash/26.1/1.28/case1/test-case/goldeneye-prime/pr_before/README.md#1-1), lines 1 to 400
+
+Read [](file:///Users/danni_yin/Documents/Bugbash/26.1/1.28/case1/test-case/goldeneye-prime/pr_before/pyproject.toml)
+
+Read [](file:///Users/danni_yin/Documents/Bugbash/26.1/1.28/case1/test-case/goldeneye-prime/pr_before/requirements.txt)
+
+Read [](file:///Users/danni_yin/Documents/Bugbash/26.1/1.28/case1/test-case/goldeneye-prime/pr_before/requirements_converter.txt)
+
+Created [](file:///Users/danni_yin/Documents/Bugbash/26.1/1.28/case1/test-case/goldeneye-prime/backups/.github/workflows)
+
+Created [](file:///Users/danni_yin/Documents/Bugbash/26.1/1.28/case1/test-case/goldeneye-prime/backups/.github/workflows/action.yml)
+
+Created [](file:///Users/danni_yin/Documents/Bugbash/26.1/1.28/case1/test-case/goldeneye-prime/backups/.github/workflows/ruff.yml)
+
+Created [](file:///Users/danni_yin/Documents/Bugbash/26.1/1.28/case1/test-case/goldeneye-prime/backups/.github/workflows/update_bundled_useragents.yml)
+
+Created [](file:///Users/danni_yin/Documents/Bugbash/26.1/1.28/case1/test-case/goldeneye-prime/backups/README.md)
+
+Created [](file:///Users/danni_yin/Documents/Bugbash/26.1/1.28/case1/test-case/goldeneye-prime/backups/pyproject.toml)
+
+Created [](file:///Users/danni_yin/Documents/Bugbash/26.1/1.28/case1/test-case/goldeneye-prime/backups/requirements.txt)
+
+Created [](file:///Users/danni_yin/Documents/Bugbash/26.1/1.28/case1/test-case/goldeneye-prime/backups/requirements_converter.txt)
+
+Starting: *Review pr_before vs pr_after changes* (3/5)
+
+Read [](file:///Users/danni_yin/Documents/Bugbash/26.1/1.28/case1/test-case/goldeneye-prime/pr_after/.github/workflows/action.yml)
+
+Read [](file:///Users/danni_yin/Documents/Bugbash/26.1/1.28/case1/test-case/goldeneye-prime/pr_after/.github/workflows/ruff.yml)
+
+Read [](file:///Users/danni_yin/Documents/Bugbash/26.1/1.28/case1/test-case/goldeneye-prime/pr_after/.github/workflows/update_bundled_useragents.yml)
+
+Read [](file:///Users/danni_yin/Documents/Bugbash/26.1/1.28/case1/test-case/goldeneye-prime/pr_after/README.md#1-1), lines 1 to 400
+
+Read [](file:///Users/danni_yin/Documents/Bugbash/26.1/1.28/case1/test-case/goldeneye-prime/pr_after/pyproject.toml)
+
+Starting: *Apply updates to match pr_after* (4/5)
+
+Using "Multi-Replace String in Files"
+
+
+```
+
+```
+
+```
+
+```
+
+```
+
+```
+
+```
+
+```
+
+```
+
+```
+
+
+Ran terminal command:  cd /Users/danni_yin/Documents/Bugbash/26.1/1.28/case1/test-case/goldeneye-prime/pr_before && rm requirements.txt requirements_converter.txt
+
+Read [](file:///Users/danni_yin/Documents/Bugbash/26.1/1.28/case1/test-case/goldeneye-prime/pr_before/.github/workflows/action.yml)
+
+Read [](file:///Users/danni_yin/Documents/Bugbash/26.1/1.28/case1/test-case/goldeneye-prime/pr_before/.github/workflows/ruff.yml)
+
+Read [](file:///Users/danni_yin/Documents/Bugbash/26.1/1.28/case1/test-case/goldeneye-prime/pr_before/.github/workflows/update_bundled_useragents.yml)
+
+Read [](file:///Users/danni_yin/Documents/Bugbash/26.1/1.28/case1/test-case/goldeneye-prime/pr_before/README.md#120-120), lines 120 to 220
+
+Read [](file:///Users/danni_yin/Documents/Bugbash/26.1/1.28/case1/test-case/goldeneye-prime/pr_before/README.md#260-260), lines 260 to 360
+
+Read [](file:///Users/danni_yin/Documents/Bugbash/26.1/1.28/case1/test-case/goldeneye-prime/pr_before/README.md#220-220), lines 220 to 260
+
+Read [](file:///Users/danni_yin/Documents/Bugbash/26.1/1.28/case1/test-case/goldeneye-prime/pr_before/pyproject.toml)
+
+Read [](file:///Users/danni_yin/Documents/Bugbash/26.1/1.28/case1/test-case/goldeneye-prime/pr_before)
+
+Starting: *Validate acceptance criteria* (5/5)
+
+Completed: *Validate acceptance criteria* (5/5)
+
+## ✅ Summary
+- Workflows now install `.[dev]`; action.yml includes import smoke test.
+- README dev instructions updated to `pip install .[dev]`.
+- pyproject.toml includes `[project.optional-dependencies].dev`.
+- requirements.txt and requirements_converter.txt removed.
+
+---
+
+## 📦 Backups
+- Saved at backups mirroring original paths (e.g., action.yml, README.md, pyproject.toml, etc.).
+
+---
+
+## 🔧 Files Updated
+- action.yml → `pip install .[dev]` + “Test import” step.
+- ruff.yml → `pip install .[dev]`.
+- update_bundled_useragents.yml → removed pip cache settings; `pip install .[dev]`.
+- README.md → Tests/Linting now use `pip install .[dev]`.
+- pyproject.toml → added `[project.optional-dependencies].dev` with required packages.
+- Removed: requirements.txt, requirements_converter.txt.
+
+---
+
+## ✅ Acceptance Check
+- All workflows use `pip install .[dev]` and action.yml has import smoke test.
+- README dev instructions use `.[dev]`.
+- pyproject.toml contains dev optional dependency group.
+- Requirements files removed.
+
+---
+
+Made changes.
